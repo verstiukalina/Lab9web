@@ -12,17 +12,15 @@
     <h2>Аудіо</h2>
     <form>
         <label for="audio-list">Аудіозапис</label>
-        <select id="audio-list" onchange="setMedia('audio', this.value, 'wav')">
-            <option value="rain">Шум дощу</option>
-            <option value="waves">Шум хвиль</option>
-            <option value="forest">Спів птахів</option>
-            <option value="stream">Дзюрчання струмка</option>
-            <option value="storm">Гуркіт грому</option>
+        <select id="audio-list" onchange="setMedia('audio', this.value)">
+            <option value="Бумбокс – Віддаю (Sefon.Pro).mp3">Бумбокс — Віддаю</option>
+            <option value="Бумбокс – Побачимось (Sefon.me).mp3">Бумбокс — Побачимось</option>
+            <option value="Бумбокс – Твій на 100% (Sefon.Pro).mp3">Бумбокс — Твій на 100%</option>
         </select>
     </form>
     <p>
         <audio id="audio" controls onplay="document.getElementById('video').pause()">
-            <source src="media/rain.wav" type="audio/wav">
+            <source src="media/Бумбокс – Віддаю (Sefon.Pro).mp3" type="audio/mpeg">
             Ваш браузер не підтримує аудіо.
         </audio>
     </p>
@@ -30,28 +28,35 @@
     <h2>Відео</h2>
     <form>
         <label for="video-list">Відеозапис</label>
-        <select id="video-list" onchange="setMedia('video', this.value, 'webm')">
-            <option value="rain">Дощ</option>
-            <option value="waves">Морські хвилі</option>
-            <option value="forest">Птахи над лісом</option>
-            <option value="stream">Гірський струмок</option>
-            <option value="storm">Гроза в горах</option>
+        <select id="video-list" onchange="setMedia('video', this.value)">
+            <option value="IMG_0835">IMG_0835</option>
+            <option value="IMG_1580">IMG_1580</option>
+            <option value="IMG_1933">IMG_1933</option>
+            <option value="IMG_4464">IMG_4464</option>
+            <option value="IMG_4590">IMG_4590</option>
+            <option value="IMG_6691">IMG_6691</option>
         </select>
     </form>
     <p>
-        <video id="video" controls playsinline width="480" poster="media/rain.jpg"
+        <video id="video" controls playsinline width="320"
                onplay="document.getElementById('audio').pause()">
-            <source src="media/rain.webm" type="video/webm">
+            <source id="video-mov" src="media/IMG_0835.MOV">
+            <source id="video-mp4" src="media/IMG_0835.mp4" type="video/mp4">
             Ваш браузер не підтримує відео.
         </video>
     </p>
 
     <script>
-        function setMedia(id, name, extension) {
+        function setMedia(id, name) {
             var player = document.getElementById(id);
-            var path = 'media/' + name;
-            if (id === 'video') player.poster = path + '.jpg';
-            player.src = path + '.' + extension;
+            var path = 'media/' + encodeURIComponent(name);
+            if (id === 'video') {
+                document.getElementById('video-mov').src = path + '.MOV';
+                document.getElementById('video-mp4').src = path + '.mp4';
+                player.load();
+            } else {
+                player.src = path;
+            }
             player.play();
         }
     </script>
