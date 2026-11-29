@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторна робота №9. Медіатека</title>
+    <style>audio, video { max-width: 100%; }</style>
+</head>
+<body>
+    <h1>Лабораторна робота №9. Медіатека</h1>
+
+    <h2>Аудіо</h2>
+    <form>
+        <label for="audio-list">Аудіозапис</label>
+        <select id="audio-list" onchange="setMedia('audio', this.value, 'wav')">
+            <option value="rain">Шум дощу</option>
+            <option value="waves">Шум хвиль</option>
+            <option value="forest">Спів птахів</option>
+            <option value="stream">Дзюрчання струмка</option>
+            <option value="storm">Гуркіт грому</option>
+        </select>
+    </form>
+    <p>
+        <audio id="audio" controls onplay="document.getElementById('video').pause()">
+            <source src="media/rain.wav" type="audio/wav">
+            Ваш браузер не підтримує аудіо.
+        </audio>
+    </p>
+
+    <h2>Відео</h2>
+    <form>
+        <label for="video-list">Відеозапис</label>
+        <select id="video-list" onchange="setMedia('video', this.value, 'webm')">
+            <option value="rain">Дощ</option>
+            <option value="waves">Морські хвилі</option>
+            <option value="forest">Птахи над лісом</option>
+            <option value="stream">Гірський струмок</option>
+            <option value="storm">Гроза в горах</option>
+        </select>
+    </form>
+    <p>
+        <video id="video" controls playsinline width="480" poster="media/rain.jpg"
+               onplay="document.getElementById('audio').pause()">
+            <source src="media/rain.webm" type="video/webm">
+            Ваш браузер не підтримує відео.
+        </video>
+    </p>
+
+    <script>
+        function setMedia(id, name, extension) {
+            var player = document.getElementById(id);
+            var path = 'media/' + name;
+            if (id === 'video') player.poster = path + '.jpg';
+            player.src = path + '.' + extension;
+            player.play();
+        }
+    </script>
+</body>
+</html>
